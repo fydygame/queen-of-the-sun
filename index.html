@@ -53,6 +53,13 @@ button{ -webkit-tap-highlight-color:transparent }
 #hud .panel{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 #toast,#dialog,#shop{box-shadow:0 8px 28px #0008}
 </style>
+
+<meta name="theme-color" content="#16252b">
+<meta name="description" content="ملکه‌ی خورشید: نشان خورشید — بازی ماجراجویی فانتزی">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
 </head><body><div id="wrap"><div id="game"><canvas id="c" width="960" height="600"></canvas><div id="hud"><div class="panel left"><div id="hp"></div><div>🪙 <span id="coins">0</span>　🎒 <span id="items">۰</span></div><div id="clock" class="muted">روز</div></div><div class="panel right"><b>☀ ملکه‌ی خورشید: نشان خورشید</b><div id="quest">با بزرگِ ده صحبت کن.</div><button id="restart">شروع دوباره</button> <button id="invbtn">کیف (I)</button></div></div><div id="toast"></div><div id="dialog"><div id="words"></div><button id="close">ادامه / بستن (E)</button></div><div id="shop"><h2>🏪 دکان‌دار دهکده</h2><div id="shopcoins"></div><div class="goods"><button onclick="buy('sword')">⚔️ شمشیر فولادی<small>آسیب بیشتر · 20 سکه</small></button><button onclick="buy('range')">✨ تیغهٔ بلند<small>برد حمله بیشتر · 15 سکه</small></button><button onclick="buy('boots')">🥾 چکمهٔ تندرو<small>سرعت بیشتر · 18 سکه</small></button><button onclick="buy('heart')">❤️ قلب افزوده<small>حداکثر سلامتی +1 · 25 سکه</small></button><button onclick="buy('potion')">🧪 معجون سلامتی<small>بازیابی کامل سلامتی · 8 سکه</small></button></div><p><button onclick="closeShop()">بستن (E)</button></p></div><div id="inventory"><h3>کیف ماجراجو</h3><div id="invtext"></div><button onclick="toggleInv()">بستن (I)</button></div><div id="buttons"><div id="dpad"><button data-k="up">▲</button><button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button></div><div class="actions"><button class="act" id="interact">E<br>بردار</button><button class="act" id="attack">⚔<br>حمله</button></div></div><div id="hint">حرکت: WASD / جهت‌ها · تعامل: E · حمله: Space · نقشه: M · کیف: I · صدا با نخستین لمس/کلید فعال می‌شود</div><button id="worldMapBtn" type="button" aria-label="نقشه جهان">🗺 نقشه جهان</button>
 <div id="worldMapPanel" dir="rtl" aria-label="نقشه جهان بازی">
   <div class="wm-head"><b>نقشه جهان — نشان خورشید</b><button id="worldMapClose">بستن ✕</button></div>
@@ -1771,6 +1778,15 @@ window.qosServices={traders,healers,weather:()=>weatherType};
   document.addEventListener('DOMContentLoaded',removeCompass,{once:true});
   window.addEventListener('load',removeCompass,{once:true});
 })();
+</script>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 
 </body>
